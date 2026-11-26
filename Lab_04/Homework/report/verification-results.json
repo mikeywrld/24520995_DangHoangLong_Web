@@ -1,0 +1,34 @@
+{
+  "api": {
+    "health": {
+      "status": "ok",
+      "storage": "memory-fallback",
+      "timestamp": "2026-11-26T17:50:59.322Z"
+    },
+    "profilesCount": 5,
+    "corsHeader": "http://localhost:5174",
+    "badSwipeStatus": 400,
+    "badAppealStatus": 400
+  },
+  "hw1": {
+    "filteredUrl": "http://localhost:5174/gallery?category=tribunal",
+    "dialogUrl": "http://localhost:5174/gallery?category=tribunal&photoId=ev-02",
+    "dialogOpen": true,
+    "urlAfterEscape": "http://localhost:5174/gallery?category=tribunal"
+  },
+  "hw2": {
+    "scoreAfter3Swipes": "+30",
+    "lifoCountAfter3Swipes": 3,
+    "scoreAfterUndo": "+35",
+    "lifoCountAfterUndo": 2
+  },
+  "hw3": {
+    "invalidFieldCount": 5,
+    "submitDisabledWhenInvalid": true,
+    "invalidCountWhenValid": 0,
+    "showDataVisible": true,
+    "notFoundText": "404: Player Dossier Not Found"
+  },
+  "consoleWarnings": [],
+  "pageErrors": []
+}
