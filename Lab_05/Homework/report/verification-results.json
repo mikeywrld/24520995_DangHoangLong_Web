@@ -1,0 +1,60 @@
+{
+  "capturedAt": "2026-12-10T15:59:00.406Z",
+  "tests": {
+    "serverNodeTests": "13/13 passed",
+    "clientVitest": "5/5 passed",
+    "viteBuild": "passed (2.35s)"
+  },
+  "api": {
+    "health": {
+      "status": "ok",
+      "storage": "memory",
+      "realtime": "local-ws",
+      "auth": "dev",
+      "sockets": {
+        "activeSockets": 0,
+        "totalConnections": 0,
+        "channels": {}
+      },
+      "timestamp": "2026-12-10T15:58:54.916Z"
+    },
+    "reelsCount": 6,
+    "sampleTelemetry": {
+      "reelId": "6b1acc3ef47bf63241a45ed4",
+      "player": "TanVuu",
+      "stage": "PGS Grand Final",
+      "fps": 59.9,
+      "fpsStability": "NOMINAL",
+      "verticalRecoilDeg": 20.4,
+      "recoilStdDev": 1.3,
+      "syncOffsetMs": 1,
+      "desync": false
+    },
+    "sampleBanTimeline": {
+      "reelId": "6b1acc3ef47bf63241a45ed4",
+      "player": "TanVuu",
+      "banReasonCode": "AC-INPUT-MACRO",
+      "serverBanAt": "2026-09-23T13:43:55.000Z",
+      "handcamWindow": {
+        "start": "2026-09-22T12:00:00.000Z",
+        "end": "2026-09-22T12:02:00.200Z",
+        "durationMs": 120200
+      },
+      "deltaMs": 92635000,
+      "verdict": "HANDCAM_PREDATES_BAN",
+      "fpsStability": "NOMINAL"
+    },
+    "endorseFirstStatus": 200,
+    "endorseDuplicateStatus": 409,
+    "unauthenticatedChatStatus": 401,
+    "promptInjectionAgentStatus": 422,
+    "llmsTxtStatus": 200,
+    "robotsTxtStatus": 200
+  },
+  "figures": [
+    "figures/fig1_hw1_reels.png",
+    "figures/fig2_hw2_webmcp.png",
+    "figures/fig3_hw3_chat_desktop.png",
+    "figures/fig4_hw3_chat_mobile.png"
+  ]
+}

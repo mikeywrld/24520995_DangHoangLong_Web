@@ -4,6 +4,9 @@
 **Course:** Web Development – UIT S3T (University of Information Technology, VNUHCM)  
 **Repository:** [mikeywrld/24520995_DangHoangLong_Web](https://github.com/mikeywrld/24520995_DangHoangLong_Web)
 
+## Lab 5 – Homework Report
+📄 [Download Homework Report (Word `.docx`)](report/24520995_DangHoangLong_Lab05_Homework_Report.docx)
+
 All three Lab 5 Homeworks are integrated into one full-stack monorepo (`Lab_05/Homework/`) that runs **out of the box in Local Mock Mode** (no external MongoDB Atlas, Pusher, or Firebase accounts required) and switches seamlessly to real MongoDB Atlas / Pusher / Firebase when keys are added to `.env`.
 
 | Homework | Slide Ref. | Highlights |
