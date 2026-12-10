@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Allow: /llms.txt
+Disallow: /api/dev-auth/
+Disallow: /api/v2/appeals/drafts
+
+# AI Crawlers: read-only discovery permitted; automated form/mutation submissions prohibited
+User-agent: GPTBot
+Allow: /llms.txt
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /llms.txt
+Disallow: /api/

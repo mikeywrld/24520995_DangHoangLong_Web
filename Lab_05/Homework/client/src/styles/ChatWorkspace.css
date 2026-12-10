@@ -1,0 +1,114 @@
+/* HW3: Multi-Room Real-Time Chat – @container Query & WCAG 2.2 AA (Slide 32 contract) */
+
+.chat-workspace-container {
+  container-type: inline-size;
+  container-name: chatWorkspace;
+}
+
+.chat-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 1rem;
+  min-height: 540px;
+}
+
+.drawer-toggle {
+  display: none;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.chat-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.room-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.room-btn[aria-current='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Stacked drawer automatically below 600px container width */
+@container chatWorkspace (max-width: 600px) {
+  .chat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .drawer-toggle {
+    display: inline-flex;
+  }
+
+  .chat-drawer {
+    display: none;
+  }
+
+  .chat-drawer[aria-expanded='true'] {
+    display: flex;
+  }
+}
+
+.chat-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.chat-log {
+  flex: 1;
+  min-height: 320px;
+  max-height: 460px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+/* WCAG 2.2 AA contrast >= 4.5:1 (#F8FAFC on #161F30 = 15.6:1) */
+.chat-bubble {
+  background: #161f30;
+  color: #f8fafc;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.6rem;
+  border: 1px solid #26334d;
+  max-width: 85%;
+}
+
+.chat-bubble-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  margin-bottom: 0.25rem;
+}
+
+.chat-composer {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.chat-send-btn {
+  min-height: 44px;
+  min-width: 44px;
+}

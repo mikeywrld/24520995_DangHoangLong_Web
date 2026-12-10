@@ -1,0 +1,141 @@
+/* HW1: 60fps Vertical Reels & GPU-Accelerated Telemetry Ticker (Slide 24 contract) */
+
+.reels-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.reels-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.reels-feed {
+  height: calc(100dvh - 180px);
+  min-height: 480px;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: #020617;
+}
+
+.reel-slide {
+  position: relative;
+  height: 100%;
+  min-height: 480px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.reel-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.reel-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(2, 6, 23, 0.65) 0%, rgba(2, 6, 23, 0.1) 45%, rgba(2, 6, 23, 0.88) 100%);
+  pointer-events: none;
+}
+
+.reel-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+  color: #f8fafc;
+}
+
+.reel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.reel-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.reel-meta {
+  max-width: 65ch;
+}
+
+.reel-meta h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.15rem;
+  color: #f8fafc;
+}
+
+.reel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hud-overlay-canvas {
+  margin-top: 0.65rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.5rem;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: #f8fafc;
+  font-size: 0.85rem;
+}
+
+.hud-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.45rem;
+}
+
+.ticker-viewport {
+  overflow: hidden;
+  white-space: nowrap;
+  border-top: 1px solid rgba(148, 163, 184, 0.25);
+  padding-top: 0.35rem;
+}
+
+.ticker-track {
+  display: inline-block;
+  will-change: transform;
+  animation: marquee 16s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+    transform: none;
+  }
+}

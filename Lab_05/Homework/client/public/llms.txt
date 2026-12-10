@@ -1,0 +1,39 @@
+# Project: UIT-S3T Evidence Telemetry & Real-Time Appeal System (Lab 5)
+# Purpose: 60fps handcam POV archive, recoil telemetry HUD, WebMCP copilot & multi-room real-time chat
+# Author: Dang Hoang Long (24520995) – UIT VNUHCM
+
+# Verified Endpoints:
+GET /api/health
+  Service health, active storage/realtime/auth mode, and active WebSocket count.
+
+GET /api/v2/reels?player=Himass|TanVuu&stage=...
+  Fetch evidence reels with verified 60fps telemetry and numeric endorsements.
+
+GET /api/v2/reels/:id/telemetry
+  Sub-second recoil tracking data (fps, fpsStability, verticalRecoilDeg, recoilStdDev, syncOffsetMs, desync).
+
+GET /api/v2/reels/:id/ban-timeline
+  Compares official Sept 23, 2026 anti-cheat ban timestamps against 60fps handcam POV recording window.
+
+PATCH /api/v2/reels/:id/endorse
+  Idempotent atomic endorsement ($inc). Requires Bearer token or X-Voter-Id. Returns 409 Conflict on duplicate voterHash.
+
+POST /api/v2/appeals/drafts
+  Stage a community appeal draft with server-verified telemetry. Requires Bearer auth + human consent gate.
+
+GET /api/v2/rooms/:roomId/messages
+  Fetch recent messages for room "appeal-hub" or "hen-ho".
+
+POST /api/v2/rooms/:roomId/messages
+  Post a message to a room (persisted to MongoDB and fanned out via Change Streams). Requires Bearer auth.
+
+# Registered WebMCP Browser Tools (navigator.modelContext):
+- queryEvidenceTelemetry [readOnlyHint: true]
+- compareBanTimeline [readOnlyHint: true]
+- draftCommunityAppeal [readOnlyHint: false] -> requires client.requestUserInteraction()
+- sendSupportMessage [readOnlyHint: false] -> requires client.requestUserInteraction()
+
+# Safety Policies:
+- Mutation Restriction: All mutating tools MUST invoke client.requestUserInteraction() before any state or network write. Zero silent mutations.
+- Read Autonomous: Read-only tools may execute autonomously within rate limits (100 req/min per IP).
+- Prompt Injection Defense: Untrusted chat/agent text is sanitized and screened server-side (HTTP 422 on injection markers).
