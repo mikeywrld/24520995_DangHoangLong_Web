@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest", "--headless"],
+      "purpose": "Extract deterministic DOM accessibility trees via browser_snapshot for WCAG 2.2 AA verification"
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest"],
+      "purpose": "Capture runtime LCP/INP traces, audit CORS headers/payload sizes, and monitor console errors"
+    },
+    "s3t-audit-v2": {
+      "command": "tsx",
+      "args": ["../ex21-mcp-server-v2/src/index.ts"],
+      "purpose": "Custom MCP Server v2 exposing check_env_leaks and audit_wcag_buttons"
+    }
+  }
+}

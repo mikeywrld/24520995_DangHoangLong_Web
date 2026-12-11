@@ -1,0 +1,41 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1120;
+  --surface: #111827;
+  --elevated: #1e293b;
+  --border: #334155;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-strong: #0284c7;
+  --ok: #34d399;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+
+.app-shell { max-width: 960px; margin: 0 auto; padding: 1.75rem 1.25rem; display: grid; gap: 1.5rem; }
+.top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1.25rem; }
+.badge { display: inline-block; font-size: 0.75rem; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 0.2rem 0.65rem; margin-bottom: 0.4rem; }
+h1 { margin: 0; font-size: 1.4rem; }
+h2 { margin: 0 0 1rem; font-size: 1.1rem; color: var(--accent); }
+.telemetry { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.pill { background: var(--elevated); border: 1px solid var(--border); border-radius: 999px; padding: 0.35rem 0.8rem; font-size: 0.85rem; }
+.pill.ok { color: var(--ok); border-color: var(--ok); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 0.75rem; padding: 1.25rem; }
+.composer-form { display: grid; gap: 0.9rem; }
+.field { display: grid; gap: 0.35rem; }
+.field input { min-height: 44px; padding: 0.5rem 0.75rem; border-radius: 0.5rem; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+button { min-height: 44px; min-width: 44px; padding: 0.5rem 1rem; border-radius: 0.5rem; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.btn-primary { background: var(--accent-strong); color: #fff; }
+.btn-secondary { background: var(--elevated); color: var(--text); border-color: var(--border); }
+.status-msg { margin: 0.75rem 0 0; color: var(--ok); font-size: 0.9rem; }
+.feed { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+.post-card { display: grid; gap: 0.75rem; }
+.post-header { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.9rem; }
+.post-header strong { color: var(--text); }
+.post-image { width: 100%; border-radius: 0.5rem; border: 1px solid var(--border); }
+.post-actions { display: flex; justify-content: space-between; align-items: center; }
+.key-tag { font-family: monospace; font-size: 0.8rem; color: var(--muted); }

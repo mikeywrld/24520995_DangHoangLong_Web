@@ -1,0 +1,36 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1120;
+  --surface: #111827;
+  --elevated: #1e293b;
+  --border: #334155;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-strong: #0284c7;
+  --ok: #34d399;
+  --danger: #f87171;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+.app-shell { max-width: 820px; margin: 0 auto; padding: 2rem 1.25rem; display: grid; gap: 1.5rem; }
+.top-bar { border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+.badge { display: inline-block; font-size: 0.75rem; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 0.2rem 0.65rem; margin-bottom: 0.4rem; }
+h1 { margin: 0; font-size: 1.4rem; }
+h2 { margin: 0 0 1rem; font-size: 1.1rem; color: var(--accent); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 0.75rem; padding: 1.5rem; display: grid; gap: 1rem; }
+.upload-controls { display: grid; gap: 0.75rem; }
+.file-label { font-weight: 600; font-size: 0.95rem; }
+input[type='file'] { padding: 0.5rem; background: var(--bg); border: 1px solid var(--border); border-radius: 0.5rem; color: var(--text); }
+button { min-height: 44px; padding: 0.5rem 1.1rem; border-radius: 0.5rem; font-weight: 600; cursor: pointer; border: none; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.btn-primary { background: var(--accent-strong); color: #fff; justify-self: start; }
+.pipeline-steps { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.5rem; color: var(--muted); }
+.pipeline-steps li.active { color: var(--ok); }
+.progress-track { height: 12px; background: var(--elevated); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--ok)); transition: width 0.25s ease; }
+.muted { color: var(--muted); margin: 0; }
+.ok { color: var(--ok); margin: 0; word-break: break-all; }
+.error { color: var(--danger); margin: 0; }

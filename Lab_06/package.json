@@ -1,0 +1,14 @@
+{
+  "name": "lab6-web-exercises",
+  "private": true,
+  "workspaces": [
+    "ex02-delta-feed",
+    "ex11-presigned-upload",
+    "ex12-express5-media-api",
+    "ex21-mcp-server-v2",
+    "ex22-agentic-qa-loop"
+  ],
+  "devDependencies": {
+    "docx": "^9.16.2"
+  }
+}
