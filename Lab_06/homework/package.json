@@ -1,0 +1,13 @@
+{
+  "name": "lab6-homework",
+  "private": true,
+  "workspaces": [
+    "hw1-media-social/web",
+    "hw1-media-social/api",
+    "hw2-mcp-qa-agent",
+    "hw3-mandanfc-observability"
+  ],
+  "devDependencies": {
+    "docx": "^9.21.0"
+  }
+}
